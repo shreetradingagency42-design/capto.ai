@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>capto.ai – One Click. Every Language. Perfect Captions.</title>
+<meta name="claude:search" content="Landing page and caption generator for capto.ai, an AI video captioning and translation tool. Upload a video from your phone gallery, pick languages including Hinglish, edit captions and export SRT, VTT or TXT. Warm off-white, navy and lime design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F8F3EC;--bg2:#F5F5F2;--line:#E9EAE7;--navy:#1E2761;--ink:#1E1E1F;--teal:#A7BEAE;--lime:#E1FCAD;--yel:#FFD166;--terra:#E1937D;--card:rgba(255,255,255,.65);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17192b;--bg2:#1c1f35;--line:#2d3150;--navy:#E1FCAD;--ink:#F1EEE8;--card:rgba(40,44,75,.7)}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}h1,h2,h3{color:var(--navy);line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,8vw,4.4rem)}h2{font-size:clamp(1.7rem,5vw,2.8rem)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}section{padding:72px 0}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 24px;font:600 1rem inherit;cursor:pointer;text-decoration:none;background:var(--lime);color:#1E2761;min-height:48px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,39,97,.18)}.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.btn.ghost{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+nav{position:sticky;top:0;z-index:20;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:64px}.logo{font-weight:800;font-size:1.3rem;color:var(--navy);text-decoration:none}.logo b{background:var(--lime);color:#1E2761;padding:0 6px;border-radius:6px}
+.links{display:flex;gap:18px;margin-left:auto;align-items:center}.links a{text-decoration:none;font-size:.95rem}
+#menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);font-size:1rem}
+@media(max-width:860px){#menu{display:block}.links{display:none;position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);align-items:stretch;margin:0}.links.open{display:flex}.links a{padding:10px 0}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:48px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.bubbles span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;animation:fl 4s ease-in-out infinite}
+.bubbles span:nth-child(2n){animation-delay:-1.3s}.bubbles span:nth-child(3n){animation-delay:-2.6s}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.scene{perspective:900px}.phone{transform-style:preserve-3d;transition:transform .15s;background:linear-gradient(160deg,var(--navy),#2c3a8c);color:#fff;border-radius:28px;aspect-ratio:9/14;max-width:300px;margin:auto;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(30,39,97,.3)}
+.phone .cap{position:absolute;left:12px;right:12px;bottom:18%;text-align:center;font-weight:800;font-size:1.15rem;text-shadow:0 2px 8px #0008}.phone .cap em{font-style:normal;background:var(--lime);color:#1E2761;padding:0 5px;border-radius:5px}
+.phone small{position:absolute;top:14px;left:14px;background:#0005;border-radius:99px;padding:3px 10px}
+.drop{border:2px dashed var(--teal);border-radius:20px;padding:28px 18px;text-align:center;background:var(--card);cursor:pointer;transition:.2s}.drop.over,.drop:hover{border-color:var(--navy);background:var(--lime);color:#1E2761}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}.card:hover{transform:translateY(-6px) rotateX(3deg);box-shadow:0 18px 40px rgba(30,39,97,.14)}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--bg);font-weight:700;margin-bottom:10px}
+.alt{background:var(--bg2)}
+#gen{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){#gen{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:.9rem}
+input[type=text],input[type=search],select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.vwrap{position:relative;background:#000;border-radius:14px;overflow:hidden}video{width:100%;max-height:50vh;display:block}
+#overlay{position:absolute;left:8px;right:8px;text-align:center;pointer-events:none;font-weight:800;font-size:clamp(14px,4vw,22px);text-shadow:0 2px 6px #000;color:#fff}
+.langs{display:flex;flex-wrap:wrap;gap:8px;max-height:200px;overflow:auto;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9rem;min-height:40px}.chip[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.status{padding:10px 14px;border-radius:12px;margin-top:12px;display:none;font-size:.95rem}.status.show{display:block}.status.err{background:#f7ddd5;color:#7a2e18}.status.ok{background:var(--lime);color:#1E2761}.status.info{background:var(--line);color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px;display:none}.bar i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+.cue{display:grid;grid-template-columns:72px 72px 1fr;gap:6px;margin-bottom:8px}.cue input{padding:8px;font-size:.85rem}@media(max-width:520px){.cue{grid-template-columns:1fr 1fr}.cue textarea{grid-column:1/-1}}
+.cues{max-height:320px;overflow:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.price{position:relative}.price h3{font-size:1.2rem}.price .big{font-size:2rem;font-weight:800;color:var(--navy)}.price ul{padding-left:18px}
+.hot{outline:3px solid var(--lime)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+canvas{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:auto}
+footer{background:var(--navy);color:#F8F3EC;padding:40px 0}footer a{display:inline-block;margin:6px 14px 6px 0;color:#F8F3EC}
+.note{font-size:.85rem;opacity:.75}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="wrap"><a class="logo" href="#home">capto<b>.ai</b></a><button id="menu" aria-label="Menu">Menu</button>
+<div class="links" id="links"><a href="#home">Home</a><a href="#features">Features</a><a href="#languages">Languages</a><a href="#pricing">Pricing</a><a href="#how">How It Works</a><a href="#login" id="loginLink">Login</a><a class="btn" href="#studio">Get Started Free</a></div></div></nav>
+
+<header id="home"><div class="wrap hero"><div>
+<h1>Your Videos. Every Language. One Click.</h1>
+<p>Turn any video into perfectly synchronized, multilingual captions. Upload once, translate globally, and reach millions of viewers without language barriers.</p>
+<div class="bubbles"><span>English</span><span>हिन्दी</span><span>বাংলা</span><span>Hinglish</span><span>Español</span><span>Français</span><span>日本語</span><span>العربية</span></div>
+<div class="row"><a class="btn" href="#studio">Generate Captions Free</a><a class="btn ghost" href="#how">Watch Demo</a></div>
+<label class="drop" style="margin-top:22px;display:block" id="heroDrop" for="heroFile"><b>Tap to choose a video from your gallery</b><br><span class="note">or drag &amp; drop here</span>
+<input id="heroFile" type="file" accept="video/*,.mp4,.mov,.webm,.mkv" hidden></label>
+</div>
+<div class="scene" id="scene"><div class="phone" id="ph"><small>● Sample preview</small><div class="cap" id="demoCap"></div></div></div></div></header>
+
+<section id="how" class="alt"><div class="wrap"><h2>How It Works</h2><div class="grid">
+<div class="card"><div class="num">1</div><h3>Upload Your Video</h3>Drop your Reel, Short, TikTok or pick straight from your phone gallery.</div>
+<div class="card"><div class="num">2</div><h3>AI Generates Captions</h3>Speech is detected and subtitles synchronized by your connected speech-to-text API.</div>
+<div class="card"><div class="num">3</div><h3>Translate &amp; Export</h3>Select languages, customize the look and download SRT, VTT or TXT.</div></div></div></section>
+
+<section id="studio"><div class="wrap"><h2>Caption Studio</h2>
+<div id="gen">
+<div class="panel"><label for="file">1. Video (gallery, camera roll or files)</label>
+<input id="file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv" style="width:100%">
+<div class="vwrap" style="margin-top:12px"><video id="vid" controls playsinline preload="metadata"></video><div id="overlay"></div></div>
+<label for="src">2. Spoken language</label><select id="src"><option value="auto">Auto-detect</option></select>
+<label>3. Translate into</label><input type="search" id="lsearch" placeholder="Search languages…" aria-label="Search languages"><div class="langs" id="langPick"></div>
+<label for="style">4. Caption style</label><select id="style"><option value="min">Modern minimal</option><option value="viral">Bold viral</option><option value="hl">Word highlight</option><option value="pro">Professional</option></select>
+<div class="row"><label style="margin:0">Size <input type="range" id="size" min="14" max="40" value="22"></label><label style="margin:0">Text <input type="color" id="tc" value="#ffffff"></label><label style="margin:0">Position <select id="pos"><option value="bottom">Bottom</option><option value="mid">Middle</option><option value="top">Top</option></select></label></div>
+<div class="row"><button class="btn" id="go">Generate Captions</button><button class="btn ghost" id="manual">Add caption manually</button></div>
+<div class="bar" id="bar"><i id="barI"></i></div><div class="status" id="st" role="status"></div></div>
+<div class="panel"><label for="track">Language track</label><select id="track"></select>
+<div class="cues" id="cues" style="margin-top:10px"></div>
+<div class="row"><button class="btn ghost" id="addCue">+ Cue</button><button class="btn" data-x="srt">SRT</button><button class="btn" data-x="vtt">VTT</button><button class="btn" data-x="txt">TXT</button><button class="btn ghost" id="mp4">Export MP4</button></div>
+<p class="note">Edits update the live preview instantly. Exports download from your device.</p></div></div></div></section>
+
+<section id="languages" class="alt"><div class="wrap"><h2>One Video. A World of Audiences.</h2>
+<p>Languages offered here are the ones in the list below, including Hinglish (Hindi written in English letters). Final support depends on the translation provider you connect.</p><canvas id="globe" aria-label="Rotating globe"></canvas></div></section>
+
+<section id="features"><div class="wrap"><h2>Features</h2><div class="grid" id="feat"></div></div></section>
+
+<section class="alt"><div class="wrap"><h2>Before &amp; After</h2>
+<div class="vwrap" id="cmp" style="aspect-ratio:16/9;background:var(--navy);touch-action:none"><div style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700">Original – no captions</div>
+<div id="aft" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%);background:#2c3a8c;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(14px,4vw,24px);text-align:center;padding:10px">आपका वीडियो, <em style="background:var(--lime);color:#1E2761;font-style:normal;padding:0 6px;border-radius:5px">har bhasha</em> mein</div>
+<input id="rng" type="range" min="0" max="100" value="50" aria-label="Compare" style="position:absolute;left:0;right:0;bottom:8px;width:100%;accent-color:#E1FCAD"></div>
+<p class="note">Sample illustration. Replace with your own before/after clip.</p></div></section>
+
+<section id="pricing"><div class="wrap"><h2>Pricing</h2><div class="grid" id="plans"></div><p class="note">Plan limits are configurable placeholders. Connect a billing provider (e.g. Stripe) to enable checkout.</p></div></section>
+
+<section class="alt"><div class="wrap"><h2>What creators say</h2><div class="grid">
+<div class="card">“Sample testimonial: placeholder text.”<br><span class="note">Sample – not a real customer</span></div>
+<div class="card">“Sample testimonial: replace with genuine feedback.”<br><span class="note">Sample – not a real customer</span></div></div></div></section>
+
+<section><div class="wrap"><h2>FAQ</h2>
+<details><summary>How does capto.ai work?</summary>Upload a video, choose languages, generate captions with a speech-to-text API, edit, then export.</details>
+<details><summary>Can I caption Instagram Reels and YouTube Shorts?</summary>Yes. Use 9:16 videos from your gallery and download captions or the rendered video.</details>
+<details><summary>Can I translate into Hindi, Bengali and Hinglish?</summary>Yes, all are in the language list.</details>
+<details><summary>Can I generate multiple languages?</summary>Yes, select several and switch between tracks.</details>
+<details><summary>Which formats are supported?</summary>Anything your browser plays, typically MP4, MOV and WebM.</details>
+<details><summary>Is my video private?</summary>Videos stay on your device for preview. They are sent only to your configured backend when you press Generate.</details>
+<details><summary>Can I download subtitles separately?</summary>Yes: SRT, VTT and TXT.</details></div></section>
+
+<footer><div class="wrap"><b>capto.ai</b> – Create Once. Speak to the World.<br><a href="#home">About Capto.ai</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#languages">Supported Languages</a><a href="mailto:hello@capto.ai">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><br><a href="https://instagram.com">Instagram</a><a href="https://youtube.com">YouTube</a><a href="https://x.com">X</a></div></footer>
+
+<script>
+// ---- CONFIG: set API_BASE to your backend (POST /transcribe, /translate, /render) ----
+const CONFIG={API_BASE:""};
+const L=[["en","English","English"],["hi","Hindi","हिन्दी"],["hinglish","Hinglish","Hinglish (Roman)"],["bn","Bengali","বাংলা"],["ta","Tamil","தமிழ்"],["te","Telugu","తెలుగు"],["mr","Marathi","मराठी"],["gu","Gujarati","ગુજરાતી"],["pa","Punjabi","ਪੰਜਾਬੀ"],["ml","Malayalam","മലയാളം"],["kn","Kannada","ಕನ್ನಡ"],["ur","Urdu","اردو"],["es","Spanish","Español"],["fr","French","Français"],["de","German","Deutsch"],["pt","Portuguese","Português"],["it","Italian","Italiano"],["ja","Japanese","日本語"],["ko","Korean","한국어"],["zh","Chinese","中文"],["ar","Arabic","العربية"],["ru","Russian","Русский"],["tr","Turkish","Türkçe"],["id","Indonesian","Bahasa Indonesia"],["vi","Vietnamese","Tiếng Việt"],["th","Thai","ไทย"]];
+const RTL=["ar","ur","he","fa"];
+const $=id=>document.getElementById(id);
+const st=(m,t)=>{const e=$("st");e.className="status show "+t;e.textContent=m};
+let tracks={orig:[]},sel=new Set(),cur="orig",file=null;
+// nav
+$("menu").onclick=()=>$("links").classList.toggle("open");$("links").onclick=e=>{if(e.target.tagName=="A")$("links").classList.remove("open")};
+$("loginLink").onclick=e=>{e.preventDefault();alert("Login needs your auth backend (e.g. Auth0, Clerk or Supabase). Connect one to enable accounts.")};
+// languages
+$("src").innerHTML+=L.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("");
+function drawLangs(){const q=$("lsearch").value.toLowerCase();$("langPick").innerHTML="";L.filter(l=>(l[1]+l[2]).toLowerCase().includes(q)).forEach(l=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l[2]+" · "+l[1];b.setAttribute("aria-pressed",sel.has(l[0]));b.onclick=()=>{sel.has(l[0])?sel.delete(l[0]):sel.add(l[0]);drawLangs()};$("langPick").append(b)})}
+$("lsearch").oninput=drawLangs;drawLangs();
+// upload (gallery: no capture attr, accept video/*)
+function setFile(f){if(!f)return;if(!f.type.startsWith("video/")&&!/\.(mp4|mov|webm|mkv)$/i.test(f.name)){st("Please choose a video file.","err");return}
+file=f;tracks={orig:[]};cur="orig";$("vid").src=URL.createObjectURL(f);st("Loaded: "+f.name+" ("+(f.size/1048576).toFixed(1)+" MB)","ok");render();location.hash="#studio"}
+$("file").onchange=e=>setFile(e.target.files[0]);$("heroFile").onchange=e=>setFile(e.target.files[0]);
+const hd=$("heroDrop");["dragover","dragenter"].forEach(n=>hd.addEventListener(n,e=>{e.preventDefault();hd.classList.add("over")}));["dragleave","drop"].forEach(n=>hd.addEventListener(n,e=>{e.preventDefault();hd.classList.remove("over")}));hd.addEventListener("drop",e=>setFile(e.dataTransfer.files[0]));
+// generate
+const fmt=(s,c)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=(s%60).toFixed(3).padStart(6,"0");return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+(c?x.replace(".",","):x)};
+const prog=p=>{$("bar").style.display="block";$("barI").style.width=p+"%"};
+async function api(path,opts){if(!CONFIG.API_BASE)throw new Error("No backend connected yet. Set CONFIG.API_BASE to your server (speech-to-text and translation). You can still add captions manually.");const r=await fetch(CONFIG.API_BASE+path,opts);if(!r.ok)throw new Error("Server error "+r.status);return r.json()}
+$("go").onclick=async()=>{if(!file){st("Choose a video first.","err");return}
+try{st("Uploading and transcribing…","info");prog(15);const fd=new FormData();fd.append("video",file);fd.append("language",$("src").value);
+const d=await api("/transcribe",{method:"POST",body:fd});tracks.orig=d.cues;prog(50);
+let i=0;for(const t of sel){st("Translating to "+t+"…","info");const r=await api("/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cues:tracks.orig,target:t})});tracks[t]=r.cues;prog(50+50*(++i)/sel.size)}
+prog(100);st("Done. Review and edit your captions.","ok");render()}catch(e){prog(0);$("bar").style.display="none";st(e.message,"err")}};
+$("manual").onclick=()=>addCue();$("addCue").onclick=()=>addCue();
+function addCue(){const t=$("vid").currentTime||0;(tracks[cur]=tracks[cur]||[]).push({start:+t.toFixed(2),end:+(t+2).toFixed(2),text:""});render()}
+// render editor
+function render(){const keys=Object.keys(tracks);$("track").innerHTML=keys.map(k=>`<option value="${k}" ${k==cur?"selected":""}>${k=="orig"?"Original":(L.find(l=>l[0]==k)||[0,k])[1]}</option>`).join("");
+const c=$("cues");c.innerHTML="";(tracks[cur]||[]).forEach((q,i)=>{const d=document.createElement("div");d.className="cue";d.innerHTML=`<input type="number" step="0.1" value="${q.start}" aria-label="Start"><input type="number" step="0.1" value="${q.end}" aria-label="End"><textarea rows="2" aria-label="Text"></textarea>`;const[a,b,t]=d.children;t.value=q.text;a.oninput=()=>q.start=+a.value;b.oninput=()=>q.end=+b.value;t.oninput=()=>q.text=t.value;c.append(d)});style()}
+$("track").onchange=e=>{cur=e.target.value;render()};
+// live overlay
+function style(){const o=$("overlay");o.style.fontSize=$("size").value+"px";o.style.color=$("tc").value;const p=$("pos").value;o.style.top=p=="top"?"8px":p=="mid"?"45%":"auto";o.style.bottom=p=="bottom"?"10%":"auto";const s=$("style").value;o.style.fontWeight=s=="pro"?500:800;o.style.textTransform=s=="viral"?"uppercase":"none";o.dir=RTL.includes(cur)?"rtl":"ltr"}
+["size","tc","pos","style"].forEach(i=>$(i).oninput=style);
+$("vid").ontimeupdate=()=>{const t=$("vid").currentTime,q=(tracks[cur]||[]).find(x=>t>=x.start&&t<=x.end);$("overlay").textContent=q?q.text:""};
+// exports
+function dl(name,txt,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const c=(tracks[cur]||[]).filter(q=>q.text.trim());if(!c.length){st("No captions to export yet.","err");return}const x=b.dataset.x;
+const out=x=="srt"?c.map((q,i)=>`${i+1}\n${fmt(q.start,1)} --> ${fmt(q.end,1)}\n${q.text}\n`).join("\n"):x=="vtt"?"WEBVTT\n\n"+c.map(q=>`${fmt(q.start)} --> ${fmt(q.end)}\n${q.text}\n`).join("\n"):c.map(q=>q.text).join("\n");dl("captions-"+cur+"."+x,out,"text/plain")});
+$("mp4").onclick=async()=>{try{if(!file)throw new Error("Choose a video first.");const fd=new FormData();fd.append("video",file);fd.append("cues",JSON.stringify(tracks[cur]||[]));fd.append("style",$("style").value);st("Rendering…","info");const r=await api("/render",{method:"POST",body:fd});st("Ready: "+r.url,"ok")}catch(e){st(e.message,"err")}};
+// hero demo caption + tilt
+const demo=[["Your videos,","hello"],["तुम्हारे वीडियो,","हिन्दी"],["Tumhare videos,","Hinglish"],["আপনার ভিডিও","বাংলা"]];let di=0;const dc=$("demoCap");
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tick(){dc.innerHTML=`<em>${demo[di][1]}</em><br>${demo[di][0]}`;di=(di+1)%demo.length}tick();if(!rm)setInterval(tick,1800);
+if(!rm)$("scene").addEventListener("pointermove",e=>{const r=e.currentTarget.getBoundingClientRect();$("ph").style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*24}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*24}deg)`});
+// features / pricing
+$("feat").innerHTML=["AI Speech Recognition","One-Click Translation","Subtitle Synchronization","Language Options (verified by provider)","Animated Captions","Multi-Speaker Detection","Social Media Exports","High-Quality Rendering"].map((t,i)=>`<div class="card"><div class="num">${["🎙","🌐","⏱","🈯","✨","👥","📱","🎬"][i]}</div><h3>${t}</h3></div>`).join("");
+const PLANS=[["Free","$0",["Limited processing","Basic styles","Limited exports","Basic languages"]],["Creator","$—",["More processing","Multilingual captions","Premium styles","HD exports","Faster processing"]],["Pro","$—",["Higher limits","Advanced AI","Multi-language export","Premium templates","Priority processing"]]];
+$("plans").innerHTML=PLANS.map((p,i)=>`<div class="card price ${i==1?"hot":""}"><h3>${p[0]}</h3><div class="big">${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn" href="#studio">${i?"Choose "+p[0]:"Start Free"}</a></div>`).join("");
+// compare
+$("rng").oninput=e=>$("aft").style.clipPath=`inset(0 0 0 ${e.target.value}%)`;
+// globe
+(function(){const c=$("globe"),x=c.getContext("2d");c.width=c.height=420;const P=[];for(let i=0;i<260;i++){const a=Math.acos(1-2*(i+.5)/260),b=Math.PI*(1+Math.sqrt(5))*i;P.push([Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)])}
+let r=0;const lab=["Hello","नमस्ते","Namaste","হ্যালো","Hola","Bonjour","こんにちは","مرحبا"];
+function f(){x.clearRect(0,0,420,420);r+=rm?0:.006;const cs=Math.cos(r),sn=Math.sin(r);const dark=matchMedia("(prefers-color-scheme:dark)").matches;x.fillStyle=dark?"#E1FCAD":"#1E2761";P.forEach(p=>{const X=p[0]*cs+p[2]*sn,Z=-p[0]*sn+p[2]*cs;x.globalAlpha=.25+.5*(Z+1)/2;x.beginPath();x.arc(210+X*150,210+p[1]*150,2.2,0,7);x.fill()});x.globalAlpha=1;x.font="600 15px system-ui";lab.forEach((t,i)=>{const a=r*1.5+i*Math.PI/4,X=Math.cos(a)*185,Y=Math.sin(a*1.3)*140;x.fillStyle=dark?"#FFD166":"#E1937D";x.fillText(t,210+X-20,210+Y)});if(!rm)requestAnimationFrame(f)}f()})();
+render();
+</script></body></html>
