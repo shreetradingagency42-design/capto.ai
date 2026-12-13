@@ -180,6 +180,6 @@ render();
 </script>import { createClient } from '@supabase/supabase-js'
 
 // Create a single supabase client for interacting with your database
-const supabase = createClient(https://qkhmvvdiauxqwftwbbvz.supabase.co, 'sb_publishable_OusC8i1Zx257WO9Y3EySKg_fl_HD46j')</body></html>
+const supabase = createClient('https://qkhmvvdiauxqwftwbbvz.supabase.co', 'sb_publishable_OusC8i1Zx257WO9Y3EySKg_fl_HD46j')</body></html>
 document.getElementById('login').addEventListener('click', async () => { await supabase.auth.signInWithOAuth({ provider: 'github' }); });
 document.getElementById('login-google').addEventListener('click', async () => { await supabase.auth.signInWithOAuth({ provider: 'google' }); });
